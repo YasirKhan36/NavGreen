@@ -1,80 +1,68 @@
 # NavGreen
 
-NavGreen is a web app designed to help drivers reduce their carbon footprint by choosing the most fuel-efficient routes. The app compares your usual driving route with a greener alternative and awards points based on the CO₂ emissions saved, fostering sustainable driving habits through gamification and community leaderboards.
+> [!NOTE]
+> **This is a fork.** The original, [Armaan-Dip-Singh-Maan/HackTheChange](https://github.com/Armaan-Dip-Singh-Maan/HackTheChange), is our team's [Hack the Change 2025](https://hack-the-change-2025.devpost.com/) submission, so it stays as submitted. This copy only changes the README and stops tracking `node_modules`. The code is the same.
 
----
+NavGreen helps drivers reduce their carbon footprint by choosing lower-emission routes. It compares the driving routes between two places, estimates the CO₂ each one saves for your vehicle, and ranks drivers on a leaderboard by lifetime CO₂ saved.
 
 ## Features
 
-- **Route Comparison:** Compare your normal fastest route with an eco-friendly optimized route side-by-side.
-- **CO₂ Emission Calculator:** Calculates emissions saved based on distance and vehicle type.
-- **Points & Leaderboards:** Earn points for CO₂ saved and see your rank on the leaderboard.
-- **User Dashboard:** Track your total impact, recent trips, and ranking.
-- **Responsive UI:** Built with React Native (Expo Go).
-- **Scalable Backend:** Serverless backend using Firebase Functions and Firestore with secure Firebase Authentication.
+- **Route comparison:** enter a destination, starting from your current location or an address you type. Mapbox returns the alternative driving routes, drawn on the map with the distance, time and CO₂ saved for each. Tap a route to select it.
+- **CO₂ estimate:** a per-kilometre emission factor for gas, diesel, hybrid or EV, scaled by vehicle category (sedan, SUV or pickup truck) and average speed. Savings are measured against the highest-emission route, or for a hybrid or EV, against the same route in a gas car.
+- **Profile:** set your vehicle category and engine type, and see your points (3 per kg of CO₂ saved), your progress toward 500 points, and your lifetime CO₂ saved.
+- **Leaderboard:** the top 50 users by lifetime CO₂ saved.
+- **Accounts:** email and password sign-up and login.
 
----
+Choosing a route doesn't add its savings to your lifetime total yet, so points and the leaderboard show the total stored in Firestore.
 
-## Getting Started
+## Built with
 
-### Prerequisites
+Expo SDK 54 with Expo Router · React Native · TypeScript · Mapbox Directions and Geocoding · Firebase Authentication and Firestore
 
-- React with Expo 
-- Firebase account with Firestore and Functions enabled
-- Mapbox account for API keys
+## Getting started
 
-### Installation
+You need Node.js, the Expo Go app on your phone, a Firebase project with Authentication and Firestore, and a Mapbox access token.
 
-1. Clone the repository
+1. Clone the repository and install dependencies:
 
-text
+   ```sh
+   git clone https://github.com/YasirKhan36/NavGreen.git
+   cd NavGreen/app-version1
+   npm install
+   ```
 
-2. Install dependencies
+2. Create a `.env` file in `app-version1/` with your keys:
 
-npm install
+   ```sh
+   EXPO_MAPBOX_PUBLIC_TOKEN=your_mapbox_token
+   EXPO_PUBLIC_FIREBASE_API_KEY=your_firebase_api_key
+   EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN=your_firebase_auth_domain
+   EXPO_PUBLIC_FIREBASE_PROJECT_ID=your_firebase_project_id
+   EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET=your_firebase_storage_bucket
+   EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_firebase_messaging_sender_id
+   EXPO_PUBLIC_FIREBASE_APP_ID=your_firebase_app_id
+   ```
 
-text
+3. Start the app and scan the QR code with Expo Go:
 
-3. Create a `.env` file in the root and add your environment variables
+   ```sh
+   npx expo start
+   ```
 
-NEXT_PUBLIC_MAPBOX_API_KEY=your_mapbox_api_key
-FIREBASE_API_KEY=your_firebase_api_key
-FIREBASE_AUTH_DOMAIN=your_firebase_auth_domain
-FIREBASE_PROJECT_ID=your_firebase_project_id
-FIREBASE_STORAGE_BUCKET=your_firebase_storage_bucket
-FIREBASE_MESSAGING_SENDER_ID=your_firebase_messaging_sender_id
-FIREBASE_APP_ID=your_firebase_app_id
+## Project structure
 
-text
-
-### Running Locally
-
-npx expo start
-
-text
-
-scan the QR code that shows up and use Expo Go on your mobile device 
-(NOTE: App Store deployment in the works!)
-
----
-
-
-## Project Structure
-
-/app - React Native Expo app
-/backend - Firebase Functions backend and Firestore rules
-/components - Reusable UI components (maps, forms, leaderboard)
-/utils - Helper logic (CO2 calculator, Mapbox API wrapper)
-
-text
-
----
+```
+app-version1/
+├── app/            Expo Router screens: login, signup, home, leaderboard, profile
+├── components/     Map and routes (MapRoute.tsx), CO₂ estimates (emissions.tsx), shared UI
+├── firebase/       Firebase app, Auth and Firestore setup
+├── constants/      Theme
+└── hooks/          Color scheme helpers
+```
 
 ## Team
 
-- Eknor Singh - Full-stack developer  
-- Luqman Ajani - Frontend developer  
-- Yasir - Product developer & Full-stack developer 
-- Armaan - AI/ML intern & freelancer  
- 
-
+- Eknoor Singh - Full-stack developer
+- Luqman Ajani - Frontend developer
+- Yasir - Product developer & Full-stack developer
+- Armaan - AI/ML intern & freelancer
